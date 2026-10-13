@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Little Planet Studio</title><meta name="description" content="My Little Planet Studio: a private tool that posts the owner's own short videos to their own TikTok, Instagram and YouTube accounts.">
+<style>
+:root{--bg:#f5f6fb;--surface:#fff;--fg:#1d2135;--muted:#5a6180;--line:#dde0ee;--accent:#4b5bb5;--moon:#f2d98a;--band:#1b2140;--band-fg:#eef0fb}
+@media (prefers-color-scheme:dark){:root{--bg:#11142a;--surface:#181c36;--fg:#e6e8f5;--muted:#a3a9c8;--line:#2b3157;--accent:#9eabf2;--band:#0b0e20;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.band{background:var(--band);color:var(--band-fg);padding:40px 16px 34px}.in,main{max-width:700px;margin:0 auto}
+.moon{width:42px;height:42px;border-radius:50%;background:var(--moon);margin-bottom:18px;box-shadow:0 0 0 8px rgba(242,217,138,.18)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}h1{font-size:2.1rem}h2{font-size:1.35rem;margin-top:8px}
+.band p{margin:10px 0 0;opacity:.85;max-width:60ch}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav a{color:var(--band-fg);text-decoration:none;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border:1px solid rgba(238,240,251,.3);border-radius:999px}
+nav a[aria-current]{border-color:var(--moon)}main{padding:28px 16px 56px;display:grid;gap:22px}
+p,ul{margin:0;max-width:66ch}ul{padding-left:1.2em;display:grid;gap:6px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body>
+<header class="band"><div class="in"><div class="moon" aria-hidden="true"></div><h1>My Little Planet Studio</h1>
+<p>A private tool that posts the owner's own short videos of a tiny animated planet to the owner's own social accounts.</p>
+<nav aria-label="Pages"><a href="./" aria-current="page">About</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav></div></header>
+<main>
+<section class="card"><span class="eyebrow">About</span><h2>What it does</h2>
+<p>My Little Planet Studio runs on one computer belonging to the owner of the @mylittleplanet.ai accounts. Each day it makes short upright videos of a small animated planet and posts them to the owner's own accounts.</p>
+<ul>
+<li><strong>TikTok:</strong> posts the owner's videos to the owner's own TikTok account using TikTok's Login Kit and Content Posting API (permissions: user.info.basic, video.upload, video.publish).</li>
+<li><strong>Instagram:</strong> posts Reels to the owner's own Instagram professional account.</li>
+<li><strong>YouTube:</strong> posts bedtime-music Shorts to the owner's own "Goodnight, Little Planet" channel (permissions: youtube.upload, youtube.readonly).</li>
+</ul></section>
+<section class="card"><span class="eyebrow">Who can use it</span><h2>Only the owner</h2>
+<p>It is not a public app and is not offered to anyone else. It only ever signs in to, and posts to, the owner's own accounts. All videos are the owner's own original content.</p></section>
+
+<footer>Last updated 13 October 2026 · Contact: send a message to @mylittleplanet.ai on TikTok or Instagram.</footer>
+</main></body></html>
