@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Little Planet – build your own AI planet</title>
+<meta name="description" content="Build your own AI planet like the one in the @mylittleplanet.ai videos: your projects as a 3D world, AI agents that work overnight and a studio that films it, on your own PC. No coding.">
+<link rel="canonical" href="https://aiworkspace2005.github.io/planet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build your own AI planet – like the one in the videos">
+<meta property="og:description" content="Your projects as a 3D world, AI agents that work overnight, a studio that films it. On your own PC, no coding. One payment, 7-day refund.">
+<meta property="og:image" content="https://aiworkspace2005.github.io/planet/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aiworkspace2005.github.io/planet/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15121a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='35%25'%3E%3Cstop offset='0' stop-color='%23ffd58a'/%3E%3Cstop offset='.45' stop-color='%23f2a63f'/%3E%3Cstop offset='1' stop-color='%238a3d14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#15121a;--bg2:#1d1823;--bg3:#262030;--fg:#f3ead9;--muted:#b7ab99;--faint:#8a8072;--acc:#f2a63f;--acc2:#ffb85a;--ink:#1a1206;--good:#7ed4a0;
+--line:rgba(243,234,217,.13);--glow:rgba(242,166,63,.30);--display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 84px}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+img{height:auto}
+.wrap{max-width:1060px;margin:0 auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:16px;text-decoration:none}
+.orb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd58a,var(--acc) 45%,#8a3d14);box-shadow:0 0 18px var(--glow)}
+.top a.ig{font-size:13px;color:var(--muted);text-decoration:none}
+.hero{display:grid;gap:18px;grid-template-areas:"head" "vid" "body";padding:4px 0 10px}
+.hero .head{grid-area:head}.hero .vid{grid-area:vid}.hero .body{grid-area:body}
+.vid{position:relative;border-radius:22px;overflow:hidden;background:#000 url(poster.jpg) 50% 28%/cover;aspect-ratio:4/5;width:100%;
+box-shadow:0 30px 80px -30px var(--glow),0 0 0 1px var(--line)}
+.vid video{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+@media(min-width:880px){
+.hero{grid-template-columns:.78fr 1fr;grid-template-areas:"vid head" "vid body";column-gap:52px;row-gap:0;padding-top:22px;align-items:start}
+.hero .head{align-self:end;padding-top:18px}
+.vid{aspect-ratio:9/15;max-height:80vh;max-width:440px;margin:0 auto}
+.vid video{object-position:50% 50%}}
+.sound{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:9px 14px;font:600 13px var(--body);background:rgba(21,18,26,.78);color:var(--fg);
+backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,8.6vw,60px);line-height:1.02;letter-spacing:-.025em;margin:10px 0 0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,2.4vw,19px);color:var(--muted);margin:0 0 20px;max-width:34em}
+@media(min-width:880px){.lead{margin-top:16px}}
+.lead b{color:var(--fg)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;padding:17px 22px;border-radius:999px;font:800 18px var(--display);
+text-decoration:none;background:var(--acc);color:var(--ink);box-shadow:0 14px 34px -14px var(--glow);transition:transform .15s,background .15s}
+.btn:hover{background:var(--acc2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);box-shadow:none;font-weight:700;font-size:16px}
+.btn.sm{padding:11px 18px;font-size:15px;margin-top:18px}
+.fine{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.fine a{color:var(--fg)}
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px;font-size:15px}
+.ticks li{display:flex;gap:9px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--good)}
+section.s{margin-top:64px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(27px,5vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 22px;max-width:40em}
+.haves{display:grid;gap:12px}
+@media(min-width:760px){.haves{grid-template-columns:1fr 1fr}.have.wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}}
+.have{border-radius:20px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.have img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.have .tx{padding:16px 18px}
+.have h3{font-family:var(--display);font-size:19px;margin:0 0 4px}
+.have p{margin:0;color:var(--muted);font-size:15px}
+.have.mock{grid-row:span 2}
+.pm{margin:16px 16px 0;padding:14px;border-radius:16px;background:var(--bg3);border:1px solid var(--line);display:grid;gap:6px}
+.pm-msg{background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px 8px;font-size:14.5px;line-height:1.4;color:var(--fg)}
+.pm-msg b{color:var(--acc);font-size:14px}
+.pm-msg p{margin:3px 0 0;color:var(--fg)}
+.pm-msg time{display:block;text-align:right;font-size:11.5px;color:var(--faint);margin-top:2px}
+.pm-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pm-btns span{display:block;text-align:center;padding:9px 6px;border-radius:10px;background:rgba(242,166,63,.14);color:var(--fg);font-weight:600;font-size:14px}
+.pm small{color:var(--faint);font-size:12px;text-align:center;margin-top:2px}
+.fit{display:grid;gap:12px}
+@media(min-width:760px){.fit{grid-template-columns:1fr 1fr}}
+.card{padding:20px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.card h3{font-family:var(--display);font-size:18px;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:5px;font-size:15px}
+.offer{padding:26px 22px;border-radius:26px;border:1px solid rgba(242,166,63,.5);background:linear-gradient(160deg,rgba(242,166,63,.16),transparent 55%),var(--bg2);
+box-shadow:0 30px 80px -40px var(--glow)}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+.price b{font:800 64px/1 var(--display);letter-spacing:-.04em;color:var(--acc)}
+.price span{color:var(--muted);font-size:15px}
+.guar{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:14px;border:1px dashed rgba(243,234,217,.26);background:var(--bg3);font-size:14.5px;color:var(--muted)}
+.guar p{margin:0}
+.guar b{color:var(--fg)}
+.badge{flex:none;font:800 12px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--good);padding:4px 9px;border-radius:999px;margin-top:2px}
+.faq{display:grid;gap:8px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:0 16px}
+summary{cursor:pointer;list-style:none;padding:15px 0;font:700 16px var(--display);display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-weight:800;font-size:20px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{margin:0 0 15px;color:var(--muted);font-size:15px}
+.opts{display:grid;gap:12px}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;flex-direction:column;gap:8px;padding:20px 18px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);min-width:0}
+.opt.hot{border-color:rgba(242,166,63,.5);background:linear-gradient(160deg,rgba(242,166,63,.14),transparent 60%),var(--bg2)}
+.opt h3{font-family:var(--display);font-size:21px;line-height:1.15;margin:0}
+.opt p{margin:0;color:var(--muted);font-size:15px}
+.opt p.kicker{color:var(--acc);font-size:12px}
+.opt .pr{color:var(--fg)}
+.opt .pr b{font:800 30px/1 var(--display);letter-spacing:-.02em;color:var(--acc);margin-right:6px}
+.opt .btn{margin-top:auto;max-width:none}
+.opt .gap{flex:1}
+.free{display:grid;gap:14px;align-items:center;padding:22px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+@media(min-width:760px){.free{grid-template-columns:1fr auto}}
+.free p{margin:0;color:var(--muted)}
+footer{margin:56px 0 0;padding:20px 0 30px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:grid;gap:8px}
+footer a{color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(21,18,26,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transition:transform .25s ease}
+.bar.off{transform:translateY(110%)}
+.bar .in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .t{font-size:13px;color:var(--muted);line-height:1.3;min-width:0}
+.bar .t b{display:block;color:var(--fg);font:800 15px var(--display)}
+.bar .t a{color:var(--muted)}
+.bar .btn{width:auto;padding:12px 18px;font-size:15px;flex:none}
+@media(prefers-reduced-motion:reduce){.btn,.bar{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" id="top"><span class="orb" aria-hidden="true"></span>My Little Planet</a>
+    <a class="ig" href="https://www.instagram.com/mylittleplanet.ai/">@mylittleplanet.ai</a>
+  </header>
+
+  <section class="hero">
+    <div class="head">
+      <p class="kicker">The build behind @mylittleplanet.ai</p>
+      <h1>Build your own AI planet &ndash; <em>like the one in the videos.</em></h1>
+    </div>
+    <div class="vid">
+      <video id="v" autoplay muted loop playsinline preload="auto" poster="poster.jpg"><source src="hero.mp4" type="video/mp4"></video>
+      <button class="sound" id="snd" type="button" aria-pressed="false">Sound on</button>
+    </div>
+    <div class="body">
+      <p class="lead">On the PC you already have. Your projects become buildings, AI agents do the jobs while you sleep, and a studio films it.
+      <b>Step by step, no coding needed.</b></p>
+      <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-cta>Get the full build &middot; &pound;29</a>
+      <p class="fine">One payment &middot; tax included &middot; 7-day refund &middot; instant access on Whop</p>
+      <ul class="ticks">
+        <li>All 7 modules open the day you join</li>
+        <li>Step-by-step lessons and ready-made kits</li>
+        <li>Founding price for the first 50 members, then &pound;59</li>
+      </ul>
+      <p class="fine"><a href="#options">See every option, from $5 &darr;</a></p>
+    </div>
+  </section>
+
+  <section class="s" id="options" data-cta>
+    <h2>Every way in</h2>
+    <p class="sub">The whole build first, then the smaller ways in. Each one is its own thing on Whop &ndash; pick the one that suits you.</p>
+    <div class="opts">
+      <article class="opt hot">
+        <p class="kicker">The whole thing</p>
+        <h3>The full build</h3>
+        <p class="pr"><b>&pound;29</b>one payment &middot; founding price &middot; 7-day refund</p>
+        <p>Your own planet run by AI agents on your PC, a studio that films it and your phone in control. All 7 modules, no coding.</p>
+        <div class="gap"></div>
+        <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/">Get the full build &middot; &pound;29</a>
+      </article>
+      <article class="opt">
+        <p class="kicker">The smallest start</p>
+        <h3>The 3 starter prompts</h3>
+        <p class="pr"><b>$5</b>one payment</p>
+        <p>Your first little city of your own projects, on screen tonight.</p>
+        <div class="gap"></div>
+        <a class="btn ghost" href="https://whop.com/mylittleplanetai/ai-world-starter-prompts/">Get the starter prompts &middot; $5</a>
+      </article>
+      <article class="opt">
+        <p class="kicker">No AI, any computer</p>
+        <h3>My Little Planet &ndash; Starter</h3>
+        <p class="pr"><b>&pound;9</b>one payment &middot; 7-day refund</p>
+        <p>Your own little 3D planet with a building for every project you run. You set it by hand &ndash; it does not run AI.</p>
+        <div class="gap"></div>
+        <a class="btn ghost" href="https://whop.com/mylittleplanetai/my-little-planet-starter/">See the Starter &middot; &pound;9</a>
+      </article>
+      <article class="opt">
+        <p class="kicker">Something new every month</p>
+        <h3>Planet Club</h3>
+        <p class="pr"><b>$9</b>a month &middot; cancel any time</p>
+        <p>A new upgrade for your planet city every month. You need Claude on a computer. 7-day refund on the first payment.</p>
+        <div class="gap"></div>
+        <a class="btn ghost" href="https://whop.com/mylittleplanetai/planet-club/">See Planet Club &middot; $9 a month</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="s" id="what">
+    <h2>What you&rsquo;ll have running</h2>
+    <p class="sub">The same kinds of pieces that run this account, set up on your own machine, step by step.</p>
+    <div class="haves">
+      <article class="have wide">
+        <img src="night.jpg" width="1000" height="562" alt="A small 3D planet at night with seven lit towers named after projects: Running, Home budget, My video page, Recipe box, Garden log, Photo backup, Learning Spanish" decoding="async">
+        <div class="tx"><h3>Your own little planet</h3><p>Every building is one of your projects, its lights show how it is doing, and day and night follow the real sun. This is a planet built in the course – the one in my videos is the same idea, grown a little every day.</p></div>
+      </article>
+      <article class="have ">
+        
+        <div class="tx"><h3>An AI of your own</h3><p>It runs your world from your own PC, and you can ask it things from your phone.</p></div>
+      </article>
+      <article class="have mock">
+        <div class="pm" role="img" aria-label="Illustration: a message on your phone from your Studio with Approve and Reject buttons">
+          <div class="pm-msg"><b>Studio</b><p>New clip ready: “What my AI has done” &middot; 11 s</p><p>Post it to Instagram?</p><time>21:04</time></div>
+          <div class="pm-btns"><span>✅ Approve</span><span>❌ Reject</span></div>
+          <small>How it looks on your phone</small>
+        </div>
+        <div class="tx"><h3>Your phone has the final say</h3><p>Approve / Reject buttons on your phone. Nothing public, paid or permanent happens without your tap.</p></div>
+      </article>
+      <article class="have ">
+        
+        <div class="tx"><h3>Agents that work overnight</h3><p>Give them jobs before bed, wake up to a report. Guard rails are built in from day one.</p></div>
+      </article>
+      <article class="have ">
+        
+        <div class="tx"><h3>A studio that films it</h3><p>A studio like the one behind @mylittleplanet.ai: it films your world and turns it into clips, with your private stuff kept out.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Is it for you?</h2>
+    <div class="fit">
+      <div class="card"><h3>You need</h3><ul>
+        <li>A Windows 10/11 PC (a graphics card with 8 GB is ideal; it works without one, slower)</li>
+        <li>Your phone</li>
+        <li>A paid Claude plan (the one running cost)</li>
+        <li>An evening a module. No coding.</li></ul></div>
+      <div class="card"><h3>It is not</h3><ul>
+        <li>A way to make money &ndash; nothing here promises income</li>
+        <li>Trading signals or a done-for-you business</li>
+        <li>Made for Mac first (most of it works, with changes)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="s" id="buy">
+    <div class="offer">
+      <p class="kicker">Founding members</p>
+      <div class="price"><b>&pound;29</b><span>one payment, no subscription<br>first 50 members, then &pound;59</span></div>
+      <ul class="ticks">
+        <li>All 7 modules open the day you join</li>
+        <li>Every ready-made kit: the 3D world, the phone buttons, the agents, the studio</li>
+        <li>The members&rsquo; chat, lifetime access and every update</li>
+      </ul>
+      <p style="margin:20px 0 0"><a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-cta>Get the full build &middot; &pound;29</a></p>
+      <p class="fine">VAT / sales tax is included in the price. Secure checkout on Whop. Prefer to look first? <a href="https://whop.com/mylittleplanetai/build-your-own-ai-world/">See the course page on Whop</a>.</p>
+      <div class="guar"><span class="badge">7-day refund</span><p><b>No questions asked.</b> If it is not for you, you get your money back within 7 days.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Do I need to know how to code?</summary><p>No. Every step is written out for you to follow, and being comfortable installing apps helps. Every module has a “when it goes wrong” page, and the members’ chat is there for the rest.</p></details>
+      <details><summary>How long until my planet is on screen?</summary><p>All 7 modules are yours the moment you join. Module 1 takes about 45 minutes, the others about an evening each, and your planet appears in Module 4.</p></details>
+      <details><summary>What does it cost to run?</summary><p>A paid Claude plan is the one running cost. Everything else runs on your own PC, with nothing more to pay.</p></details>
+      <details><summary>Is @mylittleplanet.ai really run by AI?</summary><p>Yes. An AI films every clip inside the world and posts it. In the course you start with the safe version: nothing goes out until you tap Approve.</p></details>
+      <details><summary>Is the planet in the videos what I get?</summary><p>You get the same kind of world, built by you: your own projects as buildings, your own agents, your own studio. The planet in the videos is mine and it has grown a little every day; yours starts like the picture above and grows the same way.</p></details>
+      <details><summary>What if it is not for me?</summary><p>7 days, no questions asked.</p></details>
+      <details><summary>Mac?</summary><p>The lessons are written for Windows 10/11. Most of it works on a Mac with changes, and the members’ chat will point those out.</p></details>
+      <details><summary>How do I get it after paying?</summary><p>Checkout is on Whop. The moment you pay, Whop opens the course for you, on your phone or your PC: all 7 modules, the code kits and the members’ chat.</p></details>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="free">
+      <div><h2 style="font-size:24px;margin-bottom:4px">Not sure which one?</h2><p>All four side by side, from the $5 starter prompts to the full build.</p></div>
+      <a class="btn ghost" href="#options">See every option</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>My Little Planet &middot; <a href="https://www.instagram.com/mylittleplanet.ai/">Instagram</a> &middot; <a href="https://www.tiktok.com/@mylittleplanet.ai">TikTok</a></div>
+    <div>Checkout, refunds and access are handled by Whop. This page sets no cookies and collects nothing. Nothing here is financial advice or a promise of income; results depend on you.</div>
+  </footer>
+</div>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="t"><b>My Little Planet</b><a href="#options">Every option, from $5</a></div>
+  <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/">Get the full build</a>
+</div></div>
+
+<script>
+(function(){
+  var v=document.getElementById('v'),b=document.getElementById('snd');
+  b.addEventListener('click',function(){
+    v.muted=!v.muted; if(!v.muted){try{v.currentTime=0;}catch(x){} v.play();}
+    b.textContent=v.muted?'Sound on':'Sound off'; b.setAttribute('aria-pressed',String(!v.muted));
+  });
+  var p=v.play(); if(p&&p.catch){p.catch(function(){});}
+  var bar=document.getElementById('bar'),ctas=document.querySelectorAll('[data-cta]');
+  if('IntersectionObserver' in window){
+    var seen=new Set();
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){ if(x.isIntersecting){seen.add(x.target);}else{seen.delete(x.target);} });
+      bar.classList.toggle('off',seen.size>0);
+    },{threshold:0.01});
+    ctas.forEach(function(c){io.observe(c);});
+  }
+})();
+</script>
+</body>
+</html>
