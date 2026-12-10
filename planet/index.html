@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<script>try{if(Date.now()<Date.UTC(2026,11,24,23,59,0))document.documentElement.classList.add("xmas")}catch(e){}</script>
 <style>
 :root{--bg:#15121a;--bg2:#1d1823;--bg3:#262030;--fg:#f3ead9;--muted:#b7ab99;--faint:#8a8072;--acc:#f2a63f;--acc2:#ffb85a;--ink:#1a1206;--good:#7ed4a0;
 --line:rgba(243,234,217,.13);--glow:rgba(242,166,63,.30);--display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
@@ -130,10 +131,35 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
 .bar .t a{color:var(--muted)}
 .bar .btn{width:auto;padding:12px 18px;font-size:15px;flex:none}
 @media(prefers-reduced-motion:reduce){.btn,.bar{transition:none}.btn:hover{transform:none}}
+/* Christmas layer: everything marked .xm shows only while html.xmas is set (before Thu 24 Dec 23:59 UK) */
+.xm{display:none}
+html.xmas .xm{display:revert}
+html.xmas .std{display:none}
+.xbar{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 14px;margin:10px 0 0;padding:10px 14px;border-radius:14px;text-align:center;
+background:linear-gradient(95deg,#7d1f1b,#b2381f 60%,#c9792a);color:#fff7ea;font-size:14px;line-height:1.35;box-shadow:0 12px 30px -16px rgba(178,56,31,.75)}
+html.xmas .xbar{display:flex}
+.xbar b{font:800 15px var(--display)}
+.xbar s{opacity:.75}
+.xbar .cd{font-weight:600}
+.plan{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:8.4em 1fr;gap:10px;align-items:baseline;padding:13px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.plan li b{font:800 15px var(--display);color:var(--acc)}
+.plan li span{color:var(--fg);font-size:15px}
+.plan li.hl{border-color:rgba(242,166,63,.55);background:linear-gradient(160deg,rgba(242,166,63,.14),transparent 70%),var(--bg2)}
+.proof{display:grid;gap:12px}
+@media(min-width:760px){.proof{grid-template-columns:1fr 1fr}}
+.proof div{padding:20px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.proof b{display:block;font:800 40px/1 var(--display);letter-spacing:-.03em;color:var(--acc);margin-bottom:8px}
+.proof span{color:var(--muted);font-size:15px}
+.im{position:relative}
+.im i{position:absolute;left:10px;bottom:10px;font:600 11.5px var(--body);font-style:normal;color:#f3ead9;background:rgba(21,18,26,.74);padding:4px 9px;border-radius:999px;
+backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.opt .pr s,.fine s{opacity:.7}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="xbar" role="note"><span>&#127876; <b>Christmas price:</b> the full build is <b>&pound;19</b> <s>&pound;29</s></span><span class="cd">Ends Thu 24 Dec, 11:59pm UK time &middot; <span data-cd></span></span></div>
   <header class="top">
     <a class="brand" href="#top" id="top"><span class="orb" aria-hidden="true"></span>My Little Planet</a>
     <a class="ig" href="https://www.instagram.com/mylittleplanet.ai/">@mylittleplanet.ai</a>
@@ -151,14 +177,39 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
     <div class="body">
       <p class="lead">On the PC you already have. Your projects become buildings, AI agents do the jobs while you sleep, and a studio films it.
       <b>Step by step, no coding needed.</b></p>
-      <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-cta>Get the full build &middot; &pound;29</a>
-      <p class="fine">One payment &middot; tax included &middot; 7-day refund &middot; instant access on Whop</p>
+      <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-x="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/?promoCode=XMAS19" data-cta><span>Get the full build &middot; <span class="std">&pound;29</span><span class="xm">&pound;19</span></span></a>
+      <p class="fine std">One payment &middot; tax included &middot; 7-day refund &middot; instant access on Whop</p>
+      <p class="fine xm"><b>Christmas price</b> &ndash; was <s>&pound;29</s>, ends Thu 24 Dec, 11:59pm (<span data-cd></span>). One payment &middot; tax included &middot; 7-day refund &middot; instant access on Whop</p>
       <ul class="ticks">
         <li>All 7 modules open the day you join</li>
         <li>Step-by-step lessons and ready-made kits</li>
         <li>Founding price for the first 50 members, then &pound;59</li>
       </ul>
       <p class="fine"><a href="#options">See every option, from $5 &darr;</a></p>
+    </div>
+  </section>
+
+  <section class="s xm" id="plan">
+    <p class="kicker">The quiet week</p>
+    <h2>Start on Boxing Day. Have your planet on screen by 29 December.</h2>
+    <p class="sub">A plan for the days between Christmas and New Year, built from the course&rsquo;s own timings: Module 1 takes about 45 minutes, the others about an evening each, and your planet appears in Module 4.</p>
+    <ol class="plan">
+      <li><b>Sat 26 Dec</b><span>Module 1 &ndash; about 45 minutes</span></li>
+      <li><b>Sun 27 Dec</b><span>Module 2 &ndash; an evening</span></li>
+      <li><b>Mon 28 Dec</b><span>Module 3 &ndash; an evening</span></li>
+      <li class="hl"><b>Tue 29 Dec</b><span>Module 4 &ndash; <u>your planet appears on screen</u></span></li>
+      <li><b>30 Dec &ndash; 1 Jan</b><span>Modules 5, 6 and 7 &ndash; an evening each</span></li>
+    </ol>
+    <p class="fine">A plan, not a promise: go faster or slower. All 7 modules open the moment you join.</p>
+    <a class="btn sm" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-x="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/?promoCode=XMAS19" data-cta><span>Get the full build &middot; &pound;19</span></a>
+  </section>
+
+  <section class="s xm" id="proof">
+    <h2>Running right now</h2>
+    <p class="sub">Counted from the system&rsquo;s own logs on 10 Dec, so you can see this is not a mock-up. The numbers move every day.</p>
+    <div class="proof">
+      <div><b>Up to 12</b><span>clips a day filmed inside the world and posted by the system, on my own PC</span></div>
+      <div><b>237 of 244</b><span>replies to comments and messages sent since 9 Nov with no tap from me. The other 7 I approved on my phone.</span></div>
     </div>
   </section>
 
@@ -169,10 +220,11 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
       <article class="opt hot">
         <p class="kicker">The whole thing</p>
         <h3>The full build</h3>
-        <p class="pr"><b>&pound;29</b>one payment &middot; founding price &middot; 7-day refund</p>
+        <p class="pr std"><b>&pound;29</b>one payment &middot; founding price &middot; 7-day refund</p>
+        <p class="pr xm"><b>&pound;19</b><s>&pound;29</s> Christmas price, ends Thu 24 Dec &middot; one payment &middot; 7-day refund</p>
         <p>Your own planet run by AI agents on your PC, a studio that films it and your phone in control. All 7 modules, no coding.</p>
         <div class="gap"></div>
-        <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/">Get the full build &middot; &pound;29</a>
+        <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-x="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/?promoCode=XMAS19"><span>Get the full build &middot; <span class="std">&pound;29</span><span class="xm">&pound;19</span></span></a>
       </article>
       <article class="opt">
         <p class="kicker">The smallest start</p>
@@ -210,7 +262,7 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
         <div class="tx"><h3>Your own little planet</h3><p>Every building is one of your projects, its lights show how it is doing, and day and night follow the real sun. This is a planet built in the course – the one in my videos is the same idea, grown a little every day.</p></div>
       </article>
       <article class="have ">
-        
+        <div class="im"><img src="brain.jpg" width="1000" height="562" alt="A still from an @mylittleplanet.ai video: a domed building labelled The Brain, ringed by glowing lanterns, on the planet" loading="lazy" decoding="async"><i>From the @mylittleplanet.ai videos</i></div>
         <div class="tx"><h3>An AI of your own</h3><p>It runs your world from your own PC, and you can ask it things from your phone.</p></div>
       </article>
       <article class="have mock">
@@ -222,11 +274,11 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
         <div class="tx"><h3>Your phone has the final say</h3><p>Approve / Reject buttons on your phone. Nothing public, paid or permanent happens without your tap.</p></div>
       </article>
       <article class="have ">
-        
+        <div class="im"><img src="agent.jpg" width="1000" height="562" alt="A still from an @mylittleplanet.ai video: one of the planet&rsquo;s small green robot agents, close up" loading="lazy" decoding="async"><i>From the @mylittleplanet.ai videos</i></div>
         <div class="tx"><h3>Agents that work overnight</h3><p>Give them jobs before bed, wake up to a report. Guard rails are built in from day one.</p></div>
       </article>
       <article class="have ">
-        
+        <div class="im"><img src="world.jpg" width="1000" height="562" alt="A still from an @mylittleplanet.ai video: the whole planet city seen from above, with its monorail loop" loading="lazy" decoding="async"><i>From the @mylittleplanet.ai videos</i></div>
         <div class="tx"><h3>A studio that films it</h3><p>A studio like the one behind @mylittleplanet.ai: it films your world and turns it into clips, with your private stuff kept out.</p></div>
       </article>
     </div>
@@ -249,14 +301,15 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
 
   <section class="s" id="buy">
     <div class="offer">
-      <p class="kicker">Founding members</p>
-      <div class="price"><b>&pound;29</b><span>one payment, no subscription<br>first 50 members, then &pound;59</span></div>
+      <p class="kicker">Founding members<span class="xm"> &middot; Christmas price</span></p>
+      <div class="price"><b class="std">&pound;29</b><b class="xm">&pound;19</b><span class="std">one payment, no subscription<br>first 50 members, then &pound;59</span><span class="xm"><s>&pound;29</s> &middot; until Thu 24 Dec, 11:59pm<br>one payment, no subscription &middot; then back to &pound;29 (first 50 members, then &pound;59)</span></div>
       <ul class="ticks">
         <li>All 7 modules open the day you join</li>
         <li>Every ready-made kit: the 3D world, the phone buttons, the agents, the studio</li>
         <li>The members&rsquo; chat, lifetime access and every update</li>
       </ul>
-      <p style="margin:20px 0 0"><a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-cta>Get the full build &middot; &pound;29</a></p>
+      <p style="margin:20px 0 0"><a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-x="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/?promoCode=XMAS19" data-cta><span>Get the full build &middot; <span class="std">&pound;29</span><span class="xm">&pound;19</span></span></a></p>
+      <p class="fine xm"><b>Christmas price ends Thu 24 Dec, 11:59pm</b> (<span data-cd></span>). It switches itself off, and this page goes back to &pound;29.</p>
       <p class="fine">VAT / sales tax is included in the price. Secure checkout on Whop. Prefer to look first? <a href="https://whop.com/mylittleplanetai/build-your-own-ai-world/">See the course page on Whop</a>.</p>
       <div class="guar"><span class="badge">7-day refund</span><p><b>No questions asked.</b> If it is not for you, you get your money back within 7 days.</p></div>
     </div>
@@ -265,6 +318,11 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
   <section class="s" id="faq">
     <h2>Questions</h2>
     <div class="faq">
+      <details class="xm"><summary>Does the &pound;19 really end on Christmas Eve?</summary><p>Yes. It is a Christmas code that switches itself off at 11:59pm UK time on Thu 24 Dec, and this page goes back to &pound;29 at the same moment. After that the full build is &pound;29, the founding price (first 50 members, then &pound;59).</p></details>
+      <details><summary>Is this real, or just good-looking AI videos?</summary><p>Both parts are real. An AI films every clip inside the world and posts it from my own PC, so you can check the account yourself. The course shows you how to build the same kind of system for yourself. And if you buy and it is not what you expected, you have 7 days to get your money back.</p></details>
+      <details><summary>What am I actually paying for?</summary><p>The build: the step-by-step lessons and ready-made kits for the 3D world, the phone buttons, the agents and the studio, plus the members&rsquo; chat and every update. Not the videos.</p></details>
+      <details><summary>Is there something smaller to start with?</summary><p>Yes. The $5 starter prompts put a first little city on screen tonight, and the &pound;9 Starter is a planet you set by hand that does not run AI. The full build is the one with the AI agents and the studio<span class="xm">, and the Christmas price is only on the full build</span>.</p></details>
+      <details><summary>What if I have already built something like this?</summary><p>Then this probably is not for you. It is made for people starting from nothing who want every step written out.</p></details>
       <details><summary>Do I need to know how to code?</summary><p>No. Every step is written out for you to follow, and being comfortable installing apps helps. Every module has a “when it goes wrong” page, and the members’ chat is there for the rest.</p></details>
       <details><summary>How long until my planet is on screen?</summary><p>All 7 modules are yours the moment you join. Module 1 takes about 45 minutes, the others about an evening each, and your planet appears in Module 4.</p></details>
       <details><summary>What does it cost to run?</summary><p>A paid Claude plan is the one running cost. Everything else runs on your own PC, with nothing more to pay.</p></details>
@@ -290,8 +348,8 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
 </div>
 
 <div class="bar" id="bar"><div class="in">
-  <div class="t"><b>My Little Planet</b><a href="#options">Every option, from $5</a></div>
-  <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/">Get the full build</a>
+  <div class="t"><b>My Little Planet</b><a class="std" href="#options">Every option, from $5</a><span class="xm">&pound;19 until Christmas Eve &middot; <span data-cd></span></span></div>
+  <a class="btn" href="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/" data-x="https://whop.com/checkout/plan_uo1HRXU8vx1Ry/?promoCode=XMAS19"><span>Get the full build<span class="xm"> &middot; &pound;19</span></span></a>
 </div></div>
 
 <script>
@@ -311,6 +369,29 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-
     },{threshold:0.01});
     ctas.forEach(function(c){io.observe(c);});
   }
+})();
+
+(function(){
+  var END=Date.UTC(2026,11,24,23,59,0),root=document.documentElement,skew=0;
+  var cds=document.querySelectorAll('[data-cd]'),links=document.querySelectorAll('a[data-x]');
+  for(var i=0;i<links.length;i++){links[i].setAttribute('data-s',links[i].getAttribute('href'));}
+  function fmt(ms){
+    var m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor((m%1440)/60),mi=m%60;
+    if(d>=2)return d+' days left';
+    if(d===1)return '1 day '+h+' h left';
+    if(h>=1)return h+' h '+mi+' min left';
+    return Math.max(mi,1)+' min left';
+  }
+  function tick(){
+    var ms=END-(Date.now()+skew),on=ms>0;
+    if(on){root.classList.add('xmas');}else{root.classList.remove('xmas');}
+    for(var i=0;i<links.length;i++){links[i].href=on?links[i].getAttribute('data-x'):links[i].getAttribute('data-s');}
+    if(on){var t=fmt(ms);for(var j=0;j<cds.length;j++){cds[j].textContent=t;}}
+  }
+  tick();setInterval(tick,30000);
+  try{fetch(location.href,{method:'HEAD',cache:'no-store'}).then(function(r){
+    var t=Date.parse(r.headers.get('date')||''),a=parseInt(r.headers.get('age')||'0',10)||0;if(t){skew=t+a*1000-Date.now();tick();}
+  }).catch(function(){});}catch(e){}
 })();
 </script>
 </body>
